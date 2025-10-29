@@ -33,7 +33,7 @@ class NotesListCreateAPIView(APIView):
             return Response(NoteSerializer(note).data, status=status.HTTP_201_CREATED)
         return Response({"errors": serializer.errors}, status=status.HTTP_400_BAD_REQUEST)
 class NotesListCreateView(mixins.ListModelMixin,mixins.CreateModelMixin,generics.GenericAPIView):
-    serializer_classes = [IsAuthenticated] 
+    permission_classes = [IsAuthenticated]
     serializer_class = NoteSerializer
 
     def get_queryset(self):
